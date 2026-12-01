@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عروض نهاية العام - اختر أنبوبتك واكسب هديتك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- الخلفية الزخرفية -->
+  <div class="bg-decoration" aria-hidden="true">
+    <span class="bg-blob bg-blob-1"></span>
+    <span class="bg-blob bg-blob-2"></span>
+  </div>
+
+  <!-- الهيدر العلوي -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- اللوجو فوق من على اليمين (أضف ملف logo.png في نفس المجلد) -->
+      <div class="logo-wrapper">
+        <img
+          id="labLogo"
+          src="logo.png"
+          alt="شعار المعمل"
+          class="lab-logo"
+        />
+        <div id="logoFallback" class="logo-fallback" aria-label="شعار المعمل">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="32" height="32" rx="10" fill="#B91C1C"/>
+            <path d="M16 11h8M17.5 11v7.5L13 26.5a2.2 2.2 0 0 0 1.9 3.3h10.2a2.2 2.2 0 0 0 1.9-3.3l-4.5-8V11" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.2 23.5h9.6" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="logo-fallback-text">
+            <span class="logo-title">شعار المعمل</span>
+            <span class="logo-hint">أضف ملف logo.png</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- النص فوق من على الشمال -->
+      <div class="campaign-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>عروض نهاية العام</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- المرحلة الأولى: اختيار الأنبوب المعملي -->
+    <section id="tubesSection" class="stage-section active" aria-labelledby="heroTitle">
+      <div class="hero-card">
+        <span class="hero-pill">هدية مضمونة مع كل أنبوب</span>
+        <h1 id="heroTitle" class="hero-title">اختر أنبوبتك المعملية واكتشف هديتك!</h1>
+        <p class="hero-subtitle">
+          اضغط على أي أنبوب من الأنابيب التالية لفتحه والحصول على تحليل مجاني أو خصم 50% من عروض نهاية العام.
+        </p>
+      </div>
+
+      <!-- شبكة الأنابيب المعملية -->
+      <div class="lab-rack-card">
+        <div id="tubesGrid" class="tubes-grid" role="list" aria-label="الأنابيب المعملية">
+          <!-- يتم إنشاء الأنابيب ديناميكياً عبر script.js -->
+        </div>
+        <div class="rack-base" aria-hidden="true"></div>
+      </div>
+
+      <p class="note-strip">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4M12 8h.01"/>
+        </svg>
+        <span>لكل عميل محاولة واحدة فقط برقم الهاتف، وتُسلم الهدية مباشرة داخل المعمل - الفرع الجديد.</span>
+      </p>
+    </section>
+
+    <!-- المرحلة الثانية: صفحة استلام الهدية وتسجيل البيانات -->
+    <section id="formSection" class="stage-section" aria-labelledby="claimTitle" hidden>
+      <div class="claim-card">
+        <!-- تهنئة الهدية -->
+        <div class="claim-header">
+          <div class="gift-icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 12 20 22 4 22 4 12"/>
+              <rect x="2" y="7" width="20" height="5"/>
+              <line x1="12" y1="22" x2="12" y2="7"/>
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+            </svg>
+          </div>
+          <h2 id="claimTitle" class="claim-title">مبروك! هديتك جاهزة للتسجيل</h2>
+          <p class="claim-subtitle">أكمل بياناتك التالية لتأكيد حجز هديتك واستلامها من المعمل</p>
+        </div>
+
+        <!-- صندوق عنوان الاستلام -->
+        <div class="branch-banner">
+          <div class="branch-banner-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="branch-banner-content">
+            <h3>استلام الهدية في المعمل - الفرع الجديد</h3>
+            <p>
+              <strong>العنوان:</strong>
+              أول شارع الأندلس والحجاز - عمارة رقم 2 - أمام حلواني بندق - وأعلى مذاق البن البرازيلي
+            </p>
+          </div>
+        </div>
+
+        <!-- نموذج التسجيل -->
+        <form id="prizeForm" class="prize-form" novalidate>
+          <!-- مستطيل الهدية (غير مسموح بالتعديل) -->
+          <div class="form-group">
+            <label for="prizeField" class="form-label">
+              <span>هديتك المختارة</span>
+              <span id="selectedTubeBadge" class="tube-pill"></span>
+            </label>
+            <div class="locked-input-wrap">
+              <input
+                type="text"
+                id="prizeField"
+                name="prize"
+                class="form-input prize-locked-input"
+                readonly
+                tabindex="-1"
+                aria-readonly="true"
+              />
+              <span class="lock-badge" title="غير قابل للتعديل" aria-label="غير قابل للتعديل">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- اسم العميل -->
+          <div class="form-group">
+            <label for="clientName" class="form-label">اسم العميل <span class="req">*</span></label>
+            <input
+              type="text"
+              id="clientName"
+              name="name"
+              class="form-input"
+              placeholder="اكتب اسمك الثلاثي"
+              autocomplete="name"
+              required
+            />
+            <p id="nameError" class="field-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- رقم التليفون والسن -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="clientPhone" class="form-label">رقم التليفون <span class="req">*</span></label>
+              <input
+                type="tel"
+                id="clientPhone"
+                name="phone"
+                class="form-input ltr-input"
+                placeholder="01XXXXXXXXX"
+                inputmode="numeric"
+                maxlength="15"
+                autocomplete="tel"
+                required
+              />
+              <p id="phoneError" class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="clientAge" class="form-label">السن <span class="req">*</span></label>
+              <input
+                type="text"
+                id="clientAge"
+                name="age"
+                class="form-input ltr-input"
+                placeholder="مثال: 28"
+                inputmode="numeric"
+                maxlength="3"
+                required
+              />
+              <p id="ageError" class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- رسالة خطأ عامة -->
+          <div id="formGlobalError" class="global-error" role="alert" hidden></div>
+
+          <!-- الزر الأحمر المطلوب -->
+          <button type="submit" id="submitBtn" class="btn-submit">
+            <span class="btn-text">سجل هديتك دلوقتي</span>
+            <span class="btn-spinner" aria-hidden="true" hidden></span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- المرحلة الثالثة: تأكيد التسجيل بنجاح -->
+    <section id="successSection" class="stage-section" aria-labelledby="successTitle" hidden>
+      <div class="success-card">
+        <div class="success-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h2 id="successTitle" class="success-title">تم تسجيل هديتك بنجاح!</h2>
+        <p class="success-subtitle">احتفظ بلقطة شاشة (Screenshot) وأظهرها في الاستقبال عند زيارتك للمعمل.</p>
+
+        <div class="voucher-box">
+          <div class="voucher-row">
+            <span class="voucher-label">الهدية</span>
+            <strong id="voucherPrize" class="voucher-prize"></strong>
+          </div>
+          <div class="voucher-row">
+            <span class="voucher-label">لون الأنبوب</span>
+            <span id="voucherTube" class="voucher-val"></span>
+          </div>
+          <div class="voucher-row">
+            <span class="voucher-label">اسم العميل</span>
+            <span id="voucherName" class="voucher-val"></span>
+          </div>
+          <div class="voucher-row">
+            <span class="voucher-label">رقم التليفون</span>
+            <span id="voucherPhone" class="voucher-val ltr-inline"></span>
+          </div>
+          <div class="voucher-row">
+            <span class="voucher-label">السن</span>
+            <span id="voucherAge" class="voucher-val"></span>
+          </div>
+        </div>
+
+        <div class="branch-banner">
+          <div class="branch-banner-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="branch-banner-content">
+            <h3>استلام الهدية في المعمل - الفرع الجديد</h3>
+            <p>
+              <strong>العنوان:</strong>
+              أول شارع الأندلس والحجاز - عمارة رقم 2 - أمام حلواني بندق - وأعلى مذاق البن البرازيلي
+            </p>
+          </div>
+        </div>
+
+        <div id="demoModeNotice" class="demo-notice" hidden>
+          وضع المعاينة التجريبي: تم حفظ التسجيل محلياً للتجربة. لربط البيانات بـ Google Sheets أضف رابط Web App من ملف <code>Code.gs</code> داخل <code>script.js</code>.
+        </div>
+
+        <button type="button" id="newAttemptBtn" class="btn-secondary">
+          العودة لصفحة الأنابيب
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة أنيميشن فتح الأنبوب المعملي -->
+  <div id="openingModal" class="opening-modal" role="dialog" aria-modal="true" aria-labelledby="modalTubeTitle" hidden>
+    <div class="opening-backdrop"></div>
+    <div class="opening-stage">
+      <p id="modalTubeTitle" class="opening-label">جارٍ فتح الأنبوب...</p>
+
+      <div id="animatedTubeHost" class="animated-tube-host">
+        <!-- يتم حقن الأنبوب المختار هنا للأنيميشن -->
+      </div>
+
+      <div id="prizeRevealCard" class="prize-reveal-card" hidden>
+        <span class="reveal-tag">مبروك! هديتك هي</span>
+        <h3 id="revealPrizeText" class="reveal-prize-text"></h3>
+        <button type="button" id="proceedToFormBtn" class="btn-proceed">
+          متابعة لتسجيل الهدية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

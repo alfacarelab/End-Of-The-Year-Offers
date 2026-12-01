@@ -1,0 +1,906 @@
+:root {
+  --red-950: #450a0a;
+  --red-900: #7f1d1d;
+  --red-800: #991b1b;
+  --red-700: #b91c1c;
+  --red-600: #dc2626;
+  --red-500: #ef4444;
+  --red-100: #fee2e2;
+  --red-50: #fef2f2;
+  --ink-900: #18181b;
+  --ink-700: #3f3f46;
+  --ink-500: #71717a;
+  --border-soft: #f3d5d5;
+  --surface: #ffffff;
+  --shadow-lg: 0 20px 45px -15px rgba(153, 27, 27, 0.16);
+  --shadow-md: 0 10px 25px -8px rgba(153, 27, 27, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #fff5f5 0%, #ffffff 42%, #fef2f2 100%);
+  color: var(--ink-900);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* خلفية ناعمة باللون الأحمر */
+.bg-decoration {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.22;
+}
+
+.bg-blob-1 {
+  width: 420px;
+  height: 420px;
+  background: var(--red-500);
+  top: -140px;
+  right: -120px;
+}
+
+.bg-blob-2 {
+  width: 380px;
+  height: 380px;
+  background: var(--red-700);
+  bottom: -140px;
+  left: -120px;
+}
+
+/* الهيدر العلوي */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--red-100);
+  box-shadow: 0 4px 18px rgba(185, 28, 28, 0.06);
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* اللوجو فوق من على اليمين */
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+}
+
+.lab-logo {
+  max-height: 54px;
+  max-width: 180px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-fallback {
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-fallback.visible {
+  display: inline-flex;
+}
+
+.logo-fallback-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.logo-title {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--red-800);
+}
+
+.logo-hint {
+  font-size: 0.72rem;
+  color: var(--ink-500);
+}
+
+/* شارة عروض نهاية العام على الشمال */
+.campaign-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--red-700), var(--red-600));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: 0.2px;
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
+  white-space: nowrap;
+}
+
+.badge-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fde047;
+  box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.28);
+  animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.75; }
+}
+
+/* الحاوية الرئيسية */
+.main-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 18px 56px;
+}
+
+.stage-section {
+  animation: fadeSlideUp 0.45s ease both;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* عنوان الصفحة الأولى */
+.hero-card {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 28px;
+}
+
+.hero-pill {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background: var(--red-100);
+  color: var(--red-800);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-size: clamp(1.6rem, 3.6vw, 2.45rem);
+  font-weight: 900;
+  color: var(--red-900);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+  color: var(--ink-700);
+  line-height: 1.7;
+}
+
+/* حامل الأنابيب المعملية */
+.lab-rack-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 26px;
+  padding: 34px 22px 24px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.lab-rack-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--red-800), var(--red-500), var(--red-800));
+}
+
+.tubes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 20px 14px;
+  align-items: end;
+  justify-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.rack-base {
+  height: 16px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f4f4f5 0%, #e4e4e7 100%);
+  border: 1px solid #d4d4d8;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.85), 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* بطاقة الأنبوب الواحد */
+.tube-btn {
+  appearance: none;
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 10px 12px;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 148px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  font-family: inherit;
+}
+
+.tube-btn:hover,
+.tube-btn:focus-visible {
+  transform: translateY(-8px);
+  background: var(--red-50);
+  border-color: var(--red-100);
+  box-shadow: 0 14px 26px -12px rgba(185, 28, 28, 0.25);
+  outline: none;
+}
+
+.tube-btn:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+.tube-svg-wrap {
+  width: 78px;
+  height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.tube-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 12px rgba(24, 24, 27, 0.14));
+  transition: transform 0.25s ease;
+}
+
+.tube-btn:hover .tube-svg {
+  transform: scale(1.04);
+}
+
+.tube-name {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--ink-900);
+  text-align: center;
+}
+
+.tube-cta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--red-700);
+  background: var(--red-100);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* شريط الملاحظة أسفل الحامل */
+.note-strip {
+  margin: 20px auto 0;
+  max-width: 720px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--ink-700);
+  text-align: center;
+}
+
+.note-strip svg {
+  color: var(--red-600);
+  flex-shrink: 0;
+}
+
+/* نافذة أنيميشن فتح الأنبوب */
+.opening-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.opening-modal[hidden] {
+  display: none;
+}
+
+.opening-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(127, 29, 29, 0.88), rgba(24, 24, 27, 0.94));
+  backdrop-filter: blur(8px);
+}
+
+.opening-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.opening-label {
+  color: #fee2e2;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.animated-tube-host {
+  width: 130px;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.animated-tube-host .tube-svg {
+  width: 112px;
+  height: 220px;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+}
+
+/* أنيميشن اهتزاز الأنبوب قبل الفتح */
+.tube-shaking {
+  animation: tubeShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes tubeShake {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-9deg); }
+  30% { transform: rotate(9deg); }
+  45% { transform: rotate(-10deg); }
+  60% { transform: rotate(8deg); }
+  75% { transform: rotate(-5deg); }
+  90% { transform: rotate(3deg); }
+}
+
+/* أنيميشن طيران غطاء الأنبوب عند الفتح */
+.tube-opened .tube-cap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: popCap 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes popCap {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  40% {
+    transform: translateY(-48px) rotate(-22deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-105px) translateX(26px) rotate(-52deg);
+    opacity: 0;
+  }
+}
+
+.tube-opened .tube-spark {
+  opacity: 1;
+  animation: sparkBurst 0.8s ease-out forwards;
+}
+
+@keyframes sparkBurst {
+  0% {
+    transform: translateY(10px) scale(0.4);
+    opacity: 0;
+  }
+  45% {
+    transform: translateY(-18px) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-42px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* بطاقة إظهار الجائزة بعد الفتح */
+.prize-reveal-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 24px 20px;
+  border: 2px solid var(--red-100);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  animation: popReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.prize-reveal-card[hidden] {
+  display: none;
+}
+
+@keyframes popReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reveal-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--red-100);
+  color: var(--red-800);
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.reveal-prize-text {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--red-900);
+  margin-bottom: 18px;
+  line-height: 1.45;
+}
+
+.btn-proceed {
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--red-700), var(--red-600));
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -6px rgba(220, 38, 38, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-proceed:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px -6px rgba(220, 38, 38, 0.55);
+}
+
+/* بطاقة تسجيل البيانات */
+.claim-card,
+.success-card {
+  max-width: 660px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 26px;
+  padding: 32px 26px;
+  box-shadow: var(--shadow-lg);
+}
+
+.claim-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.gift-icon-circle {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--red-700), var(--red-500));
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 24px -8px rgba(220, 38, 38, 0.45);
+}
+
+.claim-title {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 900;
+  color: var(--red-900);
+  margin-bottom: 4px;
+}
+
+.claim-subtitle {
+  color: var(--ink-500);
+  font-size: 0.95rem;
+}
+
+/* صندوق عنوان المعمل */
+.branch-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fef2f2 0%, #fff5f5 100%);
+  border: 1.5px solid #fecaca;
+  margin-bottom: 24px;
+}
+
+.branch-banner-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--red-600);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.branch-banner-content h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--red-900);
+  margin-bottom: 4px;
+}
+
+.branch-banner-content p {
+  font-size: 0.92rem;
+  color: var(--ink-700);
+  line-height: 1.65;
+}
+
+/* النموذج */
+.prize-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.req {
+  color: var(--red-600);
+}
+
+.tube-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #ffffff;
+}
+
+.form-input {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1.5px solid #e4e4e7;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink-900);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--red-600);
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+}
+
+.form-input.invalid {
+  border-color: var(--red-600);
+  background: #fffafa;
+}
+
+.ltr-input {
+  direction: ltr;
+  text-align: right;
+}
+
+.locked-input-wrap {
+  position: relative;
+}
+
+.prize-locked-input {
+  background: linear-gradient(135deg, #fff1f2 0%, #fef2f2 100%);
+  border: 2px solid #fca5a5;
+  color: var(--red-900);
+  font-weight: 800;
+  font-size: 1.04rem;
+  padding-inline-end: 46px;
+  cursor: not-allowed;
+  user-select: none;
+}
+
+.prize-locked-input:focus {
+  border-color: #fca5a5;
+  box-shadow: none;
+}
+
+.lock-badge {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--red-700);
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.field-error {
+  min-height: 18px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--red-600);
+  line-height: 1.45;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.global-error {
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1.5px solid #f87171;
+  color: var(--red-800);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+/* زر سجل هديتك دلوقتي */
+.btn-submit {
+  width: 100%;
+  padding: 15px 22px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--red-700) 0%, var(--red-600) 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.12rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 12px 26px -8px rgba(185, 28, 28, 0.52);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -8px rgba(185, 28, 28, 0.62);
+}
+
+.btn-submit:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.btn-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* صفحة النجاح */
+.success-card {
+  text-align: center;
+}
+
+.success-check {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 26px -8px rgba(22, 163, 74, 0.45);
+}
+
+.success-title {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--red-900);
+  margin-bottom: 6px;
+}
+
+.success-subtitle {
+  color: var(--ink-500);
+  font-size: 0.95rem;
+  margin-bottom: 22px;
+}
+
+.voucher-box {
+  background: #fafafa;
+  border: 1.5px dashed #fca5a5;
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.voucher-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #f1f1f3;
+}
+
+.voucher-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.voucher-label {
+  font-size: 0.88rem;
+  color: var(--ink-500);
+  font-weight: 600;
+}
+
+.voucher-val {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.voucher-prize {
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: var(--red-700);
+  text-align: left;
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.demo-notice {
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.btn-secondary {
+  padding: 11px 22px;
+  border-radius: 12px;
+  border: 1.5px solid var(--red-200, #fecaca);
+  background: #ffffff;
+  color: var(--red-700);
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--red-50);
+  border-color: var(--red-500);
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    padding: 12px 14px;
+  }
+
+  .campaign-badge {
+    font-size: 0.86rem;
+    padding: 7px 14px;
+  }
+
+  .lab-rack-card {
+    padding: 24px 14px 18px;
+  }
+
+  .tubes-grid {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+    gap: 14px 10px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .claim-card,
+  .success-card {
+    padding: 24px 18px;
+  }
+}
